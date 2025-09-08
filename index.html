@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>會員優惠登記</title>
+  <style>
+    body {
+      font-family: "Microsoft JhengHei", sans-serif;
+      text-align: center;
+      padding: 50px;
+      background-color: #f4f4f4;
+    }
+    .container {
+      background: white;
+      padding: 40px;
+      border-radius: 10px;
+      box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+      display: inline-block;
+      width: 100%;
+      max-width: 400px;
+    }
+    h1 {
+      color: #5c5c5c;
+    }
+    p {
+      color: #888;
+      font-size: 16px;
+    }
+    .cta {
+      padding: 12px 24px;
+      background-color: #1e90ff;
+      color: white;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+      font-size: 18px;
+    }
+    .cta:hover {
+      background-color: #0066cc;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>✅ 感謝您的掃描！</h1>
+    <p>您的到訪已成功登記。</p>
+    <p>我們已記錄您的訪問時間：<span id="timestamp"></span></p>
+    <button class="cta" onclick="logVisit()">確認</button>
+  </div>
+
+  <script>
+    function logVisit() {
+      // 這是你在 Apps Script 中部署的 URL
+      const logUrl = "https://script.google.com/macros/s/YOUR_SCRIPT_ID/exec"; // 請替換為你的 URL
+
+      fetch(logUrl)
+        .then(response => response.text())
+        .then(data => {
+          document.getElementById("timestamp").textContent = new Date().toLocaleString();
+          alert("您的到訪已成功登記！");
+        })
+        .catch(error => alert("登記失敗，請稍後再試。"));
+    }
+  </script>
+</body>
+</html>
